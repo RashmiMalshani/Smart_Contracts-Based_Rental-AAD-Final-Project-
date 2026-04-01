@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SmartRent — Properties</title>
+    <link rel="stylesheet" href="../css/style%20css.css" />
+    <script>
+        if (!localStorage.getItem('isAuthenticated')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+
+<nav class="sidebar">
+    <div class="logo">Smart<span>Rent</span></div>
+    <div class="nav">
+        <div class="nav-item" onclick="location.href='../index.html'">🏠 Dashboard</div>
+        <div class="nav-item" onclick="location.href='contracts.html'">📄 Contracts <span class="badge">12</span></div>
+        <div class="nav-item" onclick="location.href='tenants.html'">👥 Tenants</div>
+        <div class="nav-item active">🏢 Properties</div>
+        <div class="nav-item" onclick="location.href='payments.html'">💳 Payments <span class="badge">3</span></div>
+        <div class="nav-item" onclick="location.href='smart-engine.html'">⚙️ Smart Engine</div>
+        <div class="nav-item" onclick="location.href='settlements.html'">📊 Settlements</div>
+        <div class="nav-item" onclick="location.href='alerts.html'">🔔 Alerts <span class="badge">5</span></div>
+        <div class="nav-item" onclick="location.href='reports.html'">📁 Reports</div>
+        <div class="nav-item" onclick="location.href='Setting.html'">⚙️ Settings</div>
+        <div class="nav-item" style="color: #ef4444; border-top: 1px solid #e2e8f0; margin-top: 10px;" onclick="logout()">🚪 Logout</div>
+    </div>
+</nav>
+
+<div class="main">
+    <div class="topbar">
+        <div><h1>Properties</h1><p>Manage rental units and buildings</p></div>
+        <div class="topbar-actions">
+            <button class="btn btn-outline" onclick="exportPropertiesData()">⬇ Export</button>
+            <button class="btn btn-primary" onclick="openModal('add-prop-modal')">+ Add Property</button>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="s-card"><div class="s-label">Total Units</div><div class="s-val" style="color:#1e293b">48</div></div>
+        <div class="s-card"><div class="s-label">Occupied</div><div class="s-val" style="color:#16a34a">36</div></div>
+        <div class="s-card"><div class="s-label">Vacant</div><div class="s-val" style="color:#0ea5e9">12</div></div>
+        <div class="s-card"><div class="s-label">Occupancy Rate</div><div class="s-val" style="color:#8b5cf6">75%</div></div>
+    </div>
+
+    <div class="search-bar" style="margin-top:20px">
+        <input type="text" id="prop-search" placeholder="🔍  Search by unit name or address..." />
+        <select id="prop-filter-status" class="filter-select">
+            <option value="all">All Status</option>
+            <!-- Vacant/Occupied logic will be visually inferred or ignored -->
+        </select>
+        <select id="prop-filter-floor" class="filter-select">
+            <option value="all">All Floors</option>
+            <option value="1">Floor 1</option>
+            <option value="2">Floor 2</option>
+            <option value="3">Floor 3</option>
+            <option value="4">Floor 4</option>
+            <option value="5">Floor 5</option>
+        </select>
+    </div>
+
+    <div class="prop-grid" id="prop-grid">
+        <p>Loading properties...</p>
+    </div>
+</div>
+
+<!-- Add Property Modal -->
+<div class="overlay" id="add-prop-modal">
+    <div class="modal">
+        <div class="modal-head">
+            <h3>Add New Property</h3>
+            <div class="close-btn" onclick="closeModal('add-prop-modal')">✕</div>
+        </div>
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Unit Name</label>
+                    <input type="text" id="p-unitName" placeholder="e.g. Unit 5C" />
+                </div>
+                <div class="form-group">
+                    <label>Floor</label>
+                    <input type="text" id="p-floor" placeholder="e.g. Floor 5" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="p-type"><option value="1 Bedroom">1 Bedroom</option><option value="2 Bedroom">2 Bedroom</option><option value="3 Bedroom">3 Bedroom</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Monthly Rent (LKR)</label>
+                    <input type="number" id="p-rent" placeholder="e.g. 35000" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Address</label>
+                <textarea id="p-address" placeholder="Full address..."></textarea>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-outline" onclick="closeModal('add-prop-modal')">Cancel</button>
+            <button class="btn btn-primary" onclick="saveProperty()">Add Property</button>
+        </div>
+    </div>
+</div>
+
+<!-- PDF Dependencies -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script src="../js/pdfExport.js"></script>
+
+<script src="../js/api.js"></script>
+<script src="../js/property.js"></script>
+<script src="../js/js.js"></script>
+<script>
+    function logout() {
+        localStorage.removeItem('isAuthenticated');
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

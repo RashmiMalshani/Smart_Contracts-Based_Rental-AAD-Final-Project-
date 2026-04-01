@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SmartRent — Reports</title>
+    <link rel="stylesheet" href="../css/style%20css.css" />
+    <script>
+        if (!localStorage.getItem('isAuthenticated')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+
+<nav class="sidebar">
+    <div class="logo">Smart<span>Rent</span></div>
+    <div class="nav">
+        <div class="nav-item" onclick="location.href='../index.html'">🏠 Dashboard</div>
+        <div class="nav-item" onclick="location.href='contracts.html'">📄 Contracts <span class="badge">12</span></div>
+        <div class="nav-item" onclick="location.href='tenants.html'">👥 Tenants</div>
+        <div class="nav-item" onclick="location.href='properties.html'">🏢 Properties</div>
+        <div class="nav-item" onclick="location.href='payments.html'">💳 Payments <span class="badge">3</span></div>
+        <div class="nav-item" onclick="location.href='smart-engine.html'">⚙️ Smart Engine</div>
+        <div class="nav-item" onclick="location.href='settlements.html'">📊 Settlements</div>
+        <div class="nav-item" onclick="location.href='alerts.html'">🔔 Alerts <span class="badge">5</span></div>
+        <div class="nav-item active">📁 Reports</div>
+        <div class="nav-item" onclick="location.href='Setting.html'">⚙️ Settings</div>
+        <div class="nav-item" style="color: #ef4444; border-top: 1px solid #e2e8f0; margin-top: 10px;" onclick="logout()">🚪 Logout</div>
+    </div>
+</nav>
+
+<div class="main">
+    <div class="topbar">
+        <div><h1>Reports</h1><p>Generate and download system reports</p></div>
+        <div class="topbar-actions">
+            <select style="padding:8px 12px;border:1px solid #e2e8f0;border-radius:8px;font-size:13px;font-family:inherit;outline:none;color:#64748b">
+                <option>April 2025</option><option>March 2025</option><option>February 2025</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Monthly Summary -->
+    <div class="summary-card" style="margin-top:24px">
+        <div class="summary-head">
+            Monthly Summary — <span id="report-month-title">Loading...</span>
+            <button class="btn btn-outline" style="font-size:12px;padding:6px 14px" onclick="alert('Will generate PDF')">⬇ Download</button>
+        </div>
+        <div id="report-summary-box">
+            <div style="padding: 20px; text-align: center; color: #94a3b8; font-size:14px;">Calculating metrics...</div>
+        </div>
+    </div>
+
+    <!-- Report Types -->
+    <div class="reports-grid">
+        <div class="report-card">
+            <div class="r-icon">💰</div>
+            <div class="r-title">Payment Report</div>
+            <div class="r-desc">Full list of all payments, pending amounts, and penalties for the selected period.</div>
+            <div class="r-foot">
+                <div class="r-btn">Preview</div>
+                <div class="r-btn primary">⬇ PDF</div>
+            </div>
+        </div>
+
+        <div class="report-card">
+            <div class="r-icon">📄</div>
+            <div class="r-title">Contract Report</div>
+            <div class="r-desc">Summary of all contracts — active, expired, and expiring soon with tenant details.</div>
+            <div class="r-foot">
+                <div class="r-btn">Preview</div>
+                <div class="r-btn primary">⬇ PDF</div>
+            </div>
+        </div>
+
+        <div class="report-card">
+            <div class="r-icon">📊</div>
+            <div class="r-title">Settlement Report</div>
+            <div class="r-desc">All deposit settlements with deduction breakdown and net refund amounts.</div>
+            <div class="r-foot">
+                <div class="r-btn">Preview</div>
+                <div class="r-btn primary">⬇ PDF</div>
+            </div>
+        </div>
+
+        <div class="report-card">
+            <div class="r-icon">⚡</div>
+            <div class="r-title">Penalty Report</div>
+            <div class="r-desc">Penalties auto-applied by the smart engine — per tenant with calculation details.</div>
+            <div class="r-foot">
+                <div class="r-btn">Preview</div>
+                <div class="r-btn primary">⬇ PDF</div>
+            </div>
+        </div>
+
+        <div class="report-card">
+            <div class="r-icon">🏢</div>
+            <div class="r-title">Occupancy Report</div>
+            <div class="r-desc">Unit occupancy rates, vacant units, and revenue per property floor.</div>
+            <div class="r-foot">
+                <div class="r-btn">Preview</div>
+                <div class="r-btn primary">⬇ PDF</div>
+            </div>
+        </div>
+
+        <div class="report-card">
+            <div class="r-icon">🔔</div>
+            <div class="r-title">Alert History</div>
+            <div class="r-desc">Full log of system alerts — overdue notices, expiry alerts, and engine actions.</div>
+            <div class="r-foot">
+                <div class="r-btn">Preview</div>
+                <div class="r-btn primary">⬇ PDF</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/reports.js"></script>
+<script src="../js/js.js"></script>
+<script>
+    function logout() {
+        localStorage.removeItem('isAuthenticated');
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

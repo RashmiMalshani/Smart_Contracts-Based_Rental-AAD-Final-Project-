@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SmartRent</title>
+    <link rel="stylesheet" href="css/style%20css.css" />
+    <script>
+        // Check if user is authenticated
+        if (!localStorage.getItem('isAuthenticated')) {
+            window.location.href = 'Pages/login.html';
+        }
+    </script>
+</head>
+<body>
+
+<!-- Sidebar -->
+<nav class="sidebar">
+    <div class="logo">Smart<span>Rent</span></div>
+    <div class="nav">
+        <div class="nav-item active" onclick="location.href='index.html'">🏠 Dashboard</div>
+        <div class="nav-item" onclick="location.href='Pages/Contracts.html'">📄 Contracts <span class="badge">12</span></div>
+        <div class="nav-item" onclick="location.href='Pages/Tenants.html'">👥 Tenants</div>
+        <div class="nav-item" onclick="location.href='Pages/Properties.html'">🏢 Properties</div>
+        <div class="nav-item" onclick="location.href='Pages/Payments.html'">💳 Payments <span class="badge">3</span></div>
+        <div class="nav-item" onclick="location.href='Pages/Smart-Engine.html'">⚙️ Smart-Engine</div>
+        <div class="nav-item" onclick="location.href='Pages/Settlements.html'">📊 Settlements</div>
+        <div class="nav-item" onclick="location.href='Pages/Alerts.html'">🔔 Alerts <span class="badge">5</span></div>
+        <div class="nav-item" onclick="location.href='Pages/Reports.html'">📁 Reports</div>
+        <div class="nav-item" onclick="location.href='Pages/Setting.html'">⚙️ Settings</div>
+        <div class="nav-item" style="color: #ef4444; border-top: 1px solid #e2e8f0; margin-top: 10px;" onclick="logout()">🚪 Logout</div>
+    </div>
+</nav>
+
+<!-- Main -->
+<div class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Smart Contract Engine — All systems running</p>
+        </div>
+        <div class="topbar-actions">
+            <button class="btn btn-outline" onclick="openModal('settle-modal')">📊 Settlement Report</button>
+            <button class="btn btn-primary" onclick="location.href='Pages/Contracts.html'">+ New Contract</button>
+            <button class="btn btn-outline" onclick="openModal('alert-modal'); loadDashboardAlerts();">🔔 <span id="dash-alert-count">0</span></button>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-label">Active Contracts</div>
+                <div class="stat-value" id="dash-active-contracts" style="color:#0ea5e9">...</div>
+                <div class="stat-sub"><span class="up" id="dash-active-sub">Loading</span></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Monthly Revenue</div>
+                <div class="stat-value" id="dash-revenue" style="color:#8b5cf6">...</div>
+                <div class="stat-sub">LKR <span class="up" id="dash-revenue-sub">Loading</span></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Late Payments</div>
+                <div class="stat-value" id="dash-late-payments" style="color:#ef4444">...</div>
+                <div class="stat-sub"><span class="down" id="dash-late-sub">Loading</span></div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">Expiring Soon</div>
+                <div class="stat-value" id="dash-expiring" style="color:#f59e0b">...</div>
+                <div class="stat-sub" id="dash-expiring-sub">Within 30 days</div>
+            </div>
+        </div>
+
+        <!-- Smart Engine -->
+        <div class="engine">
+            <div class="engine-head">
+                <h2><span class="engine-dot"></span>Rule-Based Smart Contract Engine</h2>
+                <span class="tag tag-green">ACTIVE</span>
+            </div>
+            <div class="rules">
+                <div class="rule">
+                    <div class="rule-label">Rent Due Date</div>
+                    <div class="rule-val">5th</div>
+                    <div class="rule-desc">Monthly deadline auto-enforced</div>
+                    <span class="rule-tag">Auto-enforce</span>
+                </div>
+                <div class="rule">
+                    <div class="rule-label">Late Penalty</div>
+                    <div class="rule-val">2.5%</div>
+                    <div class="rule-desc">Per day after grace period</div>
+                    <span class="rule-tag">Auto-calc</span>
+                </div>
+                <div class="rule">
+                    <div class="rule-label">Deposit</div>
+                    <div class="rule-val">2×</div>
+                    <div class="rule-desc">Two months rent held</div>
+                    <span class="rule-tag">Auto-settle</span>
+                </div>
+                <div class="rule">
+                    <div class="rule-label">Grace Period</div>
+                    <div class="rule-val">3 days</div>
+                    <div class="rule-desc">Before penalty starts</div>
+                    <span class="rule-tag">Configurable</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table + Timeline -->
+        <div class="grid2">
+
+            <!-- Contracts Table -->
+            <div class="card">
+                <div class="card-head">
+                    <h2>Rental Contracts</h2>
+                    <span class="tag tag-green">24 Active</span>
+                </div>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Tenant</th>
+                        <th>Unit</th>
+                        <th>Rent/mo</th>
+                        <th>Due</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody id="dash-contracts-tbody">
+                        <tr><td colspan="5" style="text-align: center;">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Payment Timeline -->
+            <div class="card">
+                <div class="card-head">
+                    <h2>Payment History</h2>
+                    <span class="tag tag-red">3 Pending</span>
+                </div>
+                <div class="timeline" id="dash-timeline">
+                    <!-- populated dynamically via JS -->
+                    <div style="padding: 20px; text-align: center; color: #94a3b8; font-size: 13px;">Loading timeline...</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Settlement Modal -->
+<div class="overlay" id="settle-modal">
+    <div class="modal">
+        <div class="modal-head">
+            <h3>Deposit Settlement Report</h3>
+            <div class="close-btn" onclick="closeModal('settle-modal')">✕</div>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Select Contract</label>
+                <select id="dash-settle-contract">
+                    <option value="">-- Load Contracts --</option>
+                </select>
+            </div>
+            <div class="settle-box" id="dash-settle-box">
+                <div style="padding: 10px;text-align: center;font-size: 13px;color: #94a3b8;">Select a contract to generate report</div>
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-outline" onclick="closeModal('settle-modal')">Cancel</button>
+            <button class="btn btn-primary" onclick="closeModal('settle-modal')">Generate Report</button>
+        </div>
+    </div>
+</div>
+
+<!-- Alerts Modal -->
+<div class="overlay" id="alert-modal">
+    <div class="modal">
+        <div class="modal-head">
+            <h3>System Alerts (5)</h3>
+            <div class="close-btn" onclick="closeModal('alert-modal')">✕</div>
+        </div>
+        <div class="modal-body" style="padding:0" id="dash-alerts-list">
+            <div style="padding:14px 18px;text-align:center;color:#94a3b8;font-size:13px;">Loading system alerts...</div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-outline" onclick="closeModal('alert-modal')">Close</button>
+            <button class="btn btn-primary" onclick="closeModal('alert-modal')">Mark All Read</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/js.js"></script>
+<script>
+    function logout() {
+        localStorage.removeItem('isAuthenticated');
+        localStorage.removeItem('token');
+        window.location.href = 'Pages/login.html';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SmartRent — Alerts</title>
+    <link rel="stylesheet" href="../css/style%20css.css" />
+    <script>
+        if (!localStorage.getItem('isAuthenticated')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+
+<nav class="sidebar">
+    <div class="logo">Smart<span>Rent</span></div>
+    <div class="nav">
+        <div class="nav-item" onclick="location.href='../index.html'">🏠 Dashboard</div>
+        <div class="nav-item" onclick="location.href='Contracts.html'">📄 Contracts <span class="badge">12</span></div>
+        <div class="nav-item" onclick="location.href='Tenants.html'">👥 Tenants</div>
+        <div class="nav-item" onclick="location.href='Properties.html'">🏢 Properties</div>
+        <div class="nav-item" onclick="location.href='Payments.html'">💳 Payments <span class="badge">3</span></div>
+        <div class="nav-item" onclick="location.href='Smart-Engine.html'">⚙️ Smart Engine</div>
+        <div class="nav-item" onclick="location.href='Settlements.html'">📊 Settlements</div>
+        <div class="nav-item active">🔔 Alerts <span class="badge">5</span></div>
+        <div class="nav-item" onclick="location.href='Reports.html'">📁 Reports</div>
+        <div class="nav-item" onclick="location.href='Setting.html'">⚙️ Settings</div>
+        <div class="nav-item" style="color: #ef4444; border-top: 1px solid #e2e8f0; margin-top: 10px;" onclick="logout()">🚪 Logout</div>
+    </div>
+</nav>
+
+<div class="main">
+    <div class="topbar">
+        <div><h1>Alerts</h1><p>System notifications and warnings</p></div>
+        <div class="topbar-actions">
+            <button class="btn btn-outline">Mark All Read</button>
+        </div>
+    </div>
+
+    <div class="alerts-wrap" id="alerts-container">
+        <div style="text-align: center; padding: 40px; color: #94a3b8;">
+            Loading alerts...
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="../js/emailService.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/alerts.js"></script>
+
+<script src="../js/js.js"></script>
+<script>
+    function logout() {
+        localStorage.removeItem('isAuthenticated');
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

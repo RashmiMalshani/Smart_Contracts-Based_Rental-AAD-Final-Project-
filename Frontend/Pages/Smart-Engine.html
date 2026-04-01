@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SmartRent — Smart Engine</title>
+    <link rel="stylesheet" href="../css/style%20css.css" />
+    <script>
+        if (!localStorage.getItem('isAuthenticated')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+
+<nav class="sidebar">
+    <div class="logo">Smart<span>Rent</span></div>
+    <div class="nav">
+        <div class="nav-item" onclick="location.href='../index.html'">🏠 Dashboard</div>
+        <div class="nav-item" onclick="location.href='contracts.html'">📄 Contracts <span class="badge">12</span></div>
+        <div class="nav-item" onclick="location.href='tenants.html'">👥 Tenants</div>
+        <div class="nav-item" onclick="location.href='properties.html'">🏢 Properties</div>
+        <div class="nav-item" onclick="location.href='payments.html'">💳 Payments <span class="badge">3</span></div>
+        <div class="nav-item active">⚙️ Smart Engine</div>
+        <div class="nav-item" onclick="location.href='settlements.html'">📊 Settlements</div>
+        <div class="nav-item" onclick="location.href='alerts.html'">🔔 Alerts <span class="badge">5</span></div>
+        <div class="nav-item" onclick="location.href='reports.html'">📁 Reports</div>
+        <div class="nav-item" onclick="location.href='Setting.html'">⚙️ Settings</div>
+        <div class="nav-item" style="color: #ef4444; border-top: 1px solid #e2e8f0; margin-top: 10px;" onclick="logout()">🚪 Logout</div>
+    </div>
+</nav>
+
+<div class="main">
+    <div class="topbar">
+        <div><h1>Smart Contract Engine</h1><p>Rule configuration and automation logs</p></div>
+        <div class="topbar-actions">
+            <span class="tag tag-green" style="padding:6px 14px;font-size:12px">● Engine Running</span>
+            <button class="btn btn-primary">Save Rules</button>
+        </div>
+    </div>
+
+    <div class="engine-grid">
+
+        <!-- Penalty Rules -->
+        <div class="e-card">
+            <div class="e-card-head">
+                <h3>⚡ Penalty Rules</h3>
+                <span class="tag tag-green">Active</span>
+            </div>
+            <div class="e-body">
+                <div class="e-row">
+                    <span class="e-key">Rent Due Date (Day of Month)</span>
+                    <input class="e-input" type="number" value="5" />
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Grace Period (Days)</span>
+                    <input class="e-input" type="number" value="3" />
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Late Penalty Rate (%/day)</span>
+                    <input class="e-input" type="number" value="2.5" />
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Max Penalty Cap (%)</span>
+                    <input class="e-input" type="number" value="50" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Deposit Rules -->
+        <div class="e-card">
+            <div class="e-card-head">
+                <h3>🏦 Deposit Rules</h3>
+                <span class="tag tag-green">Active</span>
+            </div>
+            <div class="e-body">
+                <div class="e-row">
+                    <span class="e-key">Deposit Multiplier (× Rent)</span>
+                    <input class="e-input" type="number" value="2" />
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Auto-Deduct Pending Rent</span>
+                    <select class="e-input" style="width:120px"><option>Yes</option><option>No</option></select>
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Auto-Deduct Penalties</span>
+                    <select class="e-input" style="width:120px"><option>Yes</option><option>No</option></select>
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Settlement Trigger</span>
+                    <select class="e-input" style="width:120px"><option>On Expiry</option><option>Manual</option></select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Rules -->
+        <div class="e-card">
+            <div class="e-card-head">
+                <h3>🔔 Notification Rules</h3>
+                <span class="tag tag-green">Active</span>
+            </div>
+            <div class="e-body">
+                <div class="e-row">
+                    <span class="e-key">Rent Due Reminder (Days Before)</span>
+                    <input class="e-input" type="number" value="3" />
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Contract Expiry Alert (Days Before)</span>
+                    <input class="e-input" type="number" value="30" />
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Overdue Alert Frequency</span>
+                    <select class="e-input" style="width:120px"><option>Daily</option><option>Weekly</option></select>
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Send via Email</span>
+                    <select class="e-input" style="width:120px"><option>Yes</option><option>No</option></select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scheduler -->
+        <div class="e-card">
+            <div class="e-card-head">
+                <h3>🕐 Background Scheduler</h3>
+                <span class="tag tag-green">Running</span>
+            </div>
+            <div class="e-body">
+                <div class="e-row">
+                    <span class="e-key">Daily Check Time</span>
+                    <input class="e-input" type="time" value="00:01" />
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Last Run</span>
+                    <span class="e-val" id="engine-last-run">Loading...</span>
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Contracts Checked</span>
+                    <span class="e-val" id="engine-checked">Loading...</span>
+                </div>
+                <div class="e-row">
+                    <span class="e-key">Penalties Applied</span>
+                    <span class="e-val" id="engine-penalties" style="color:#dc2626">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Engine Log -->
+        <div class="e-card full-width">
+            <div class="e-card-head">
+                <h3>📋 Engine Activity Log</h3>
+                <span class="tag tag-blue">Last 24h</span>
+            </div>
+            <div class="e-body" id="engine-log-container">
+                <div style="padding: 20px; text-align: center; color: #94a3b8; font-size:14px;">Running engine checks...</div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- EmailJS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/emailService.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/js.js"></script>
+<script>
+    function logout() {
+        localStorage.removeItem('isAuthenticated');
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

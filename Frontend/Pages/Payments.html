@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SmartRent — Payments</title>
+    <link rel="stylesheet" href="../css/style css.css" />
+    <script>
+        if (!localStorage.getItem('isAuthenticated')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+
+<nav class="sidebar">
+    <div class="logo">Smart<span>Rent</span></div>
+    <div class="nav">
+        <div class="nav-item" onclick="location.href='../index.html'">🏠 Dashboard</div>
+        <div class="nav-item" onclick="location.href='contracts.html'">📄 Contracts <span class="badge">12</span></div>
+        <div class="nav-item" onclick="location.href='tenants.html'">👥 Tenants</div>
+        <div class="nav-item" onclick="location.href='properties.html'">🏢 Properties</div>
+        <div class="nav-item active">💳 Payments <span class="badge">3</span></div>
+        <div class="nav-item" onclick="location.href='smart-engine.html'">⚙️ Smart Engine</div>
+        <div class="nav-item" onclick="location.href='settlements.html'">📊 Settlements</div>
+        <div class="nav-item" onclick="location.href='alerts.html'">🔔 Alerts <span class="badge">5</span></div>
+        <div class="nav-item" onclick="location.href='reports.html'">📁 Reports</div>
+        <div class="nav-item" onclick="location.href='Setting.html'">⚙️ Settings</div>
+        <div class="nav-item" style="color: #ef4444; border-top: 1px solid #e2e8f0; margin-top: 10px;" onclick="logout()">🚪 Logout</div>
+    </div>
+</nav>
+
+<div class="main">
+    <div class="topbar">
+        <div><h1>Payments</h1><p>Track all rent payments and penalties</p></div>
+        <div class="topbar-actions">
+            <button class="btn btn-outline">⬇ Export</button>
+            <button class="btn btn-primary" onclick="openModal('add-payment-modal')">+ Record Payment</button>
+        </div>
+    </div>
+
+    <div class="stats-row">
+        <div class="s-card"><div class="s-label">Collected This Month</div><div class="s-val" style="color:#16a34a">LKR 485k</div></div>
+        <div class="s-card"><div class="s-label">Pending</div><div class="s-val" style="color:#f59e0b">LKR 80,500</div></div>
+        <div class="s-card"><div class="s-label">Penalties Applied</div><div class="s-val" style="color:#dc2626">LKR 13,031</div></div>
+        <div class="s-card"><div class="s-label">Overdue Tenants</div><div class="s-val" style="color:#ef4444">3</div></div>
+    </div>
+
+    <div class="search-bar" style="margin-top:20px">
+        <input type="text" placeholder="🔍  Search by tenant, unit or receipt number..." />
+        <select class="filter-select">
+            <option>All Status</option>
+            <option>Paid</option>
+            <option>Pending</option>
+            <option>Overdue</option>
+        </select>
+        <select class="filter-select">
+            <option>This Month</option>
+            <option>Last Month</option>
+            <option>Last 3 Months</option>
+            <option>All Time</option>
+        </select>
+    </div>
+
+    <div class="table-card">
+        <table>
+            <thead>
+            <tr>
+                <th>Receipt #</th>
+                <th>Tenant</th>
+                <th>Unit</th>
+                <th>Rent Amount</th>
+                <th>Penalty</th>
+                <th>Total Paid</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="payment-tbody">
+                <tr><td colspan="9" style="text-align: center;">Loading payments...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Record Payment Modal -->
+<div class="overlay" id="add-payment-modal">
+    <div class="modal">
+        <div class="modal-head">
+            <h3>Record Payment</h3>
+            <div class="close-btn" onclick="closeModal('add-payment-modal')">✕</div>
+        </div>
+        <div class="modal-body">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Select Tenant</label>
+                    <select id="pay-tenant"><option value="">-- Load Tenants --</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Select Property</label>
+                    <select id="pay-property"><option value="">-- Load Properties --</option></select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group" style="width: 100%;">
+                    <label>Payment Date</label>
+                    <input type="date" id="pay-date" />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Rent Amount (LKR)</label>
+                    <input type="number" id="pay-rent" placeholder="Auto-filled" />
+                </div>
+                <div class="form-group">
+                    <label>Penalty (LKR)</label>
+                    <input type="number" id="pay-penalty" placeholder="0" />
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Payment Method</label>
+                <select id="pay-method"><option>Bank Transfer</option><option>Cash</option><option>Cheque</option></select>
+            </div>
+            <div class="form-group">
+                <label>Reference / Note</label>
+                <input type="text" id="pay-ref" placeholder="Transaction ref or note" />
+            </div>
+        </div>
+        <div class="modal-foot">
+            <button class="btn btn-outline" onclick="closeModal('add-payment-modal')">Cancel</button>
+            <button class="btn btn-primary" onclick="savePayment()">Record Payment</button>
+        </div>
+    </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/payment.js"></script>
+<script src="../js/js.js"></script>
+<script>
+    function logout() {
+        localStorage.removeItem('isAuthenticated');
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SmartRent — Settings</title>
+    <link rel="stylesheet" href="../css/style%20css.css" />
+    <script>
+        if (!localStorage.getItem('isAuthenticated')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+<body>
+
+<nav class="sidebar">
+    <div class="logo">Smart<span>Rent</span></div>
+    <div class="nav">
+        <div class="nav-item" onclick="location.href='../index.html'">🏠 Dashboard</div>
+        <div class="nav-item" onclick="location.href='contracts.html'">📄 Contracts <span class="badge">12</span></div>
+        <div class="nav-item" onclick="location.href='tenants.html'">👥 Tenants</div>
+        <div class="nav-item" onclick="location.href='properties.html'">🏢 Properties</div>
+        <div class="nav-item" onclick="location.href='payments.html'">💳 Payments <span class="badge">3</span></div>
+        <div class="nav-item" onclick="location.href='smart-engine.html'">⚙️ Smart Engine</div>
+        <div class="nav-item" onclick="location.href='settlements.html'">📊 Settlements</div>
+        <div class="nav-item" onclick="location.href='alerts.html'">🔔 Alerts <span class="badge">5</span></div>
+        <div class="nav-item" onclick="location.href='reports.html'">📁 Reports</div>
+        <div class="nav-item active" onclick="location.href='Setting.html'">⚙️ Settings</div>
+        <div class="nav-item" style="color: #ef4444; border-top: 1px solid #e2e8f0; margin-top: 10px;" onclick="logout()">🚪 Logout</div>
+    </div>
+</nav>
+
+<div class="main">
+    <div class="topbar">
+        <div><h1>Settings</h1><p>System configuration and preferences</p></div>
+        <div class="topbar-actions">
+            <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+        </div>
+    </div>
+
+    <div class="settings-layout">
+        <div class="settings-nav">
+            <div class="s-nav-item active">👤 Profile</div>
+            <div class="s-nav-item">🏢 Company</div>
+            <div class="s-nav-item">🔔 Notifications</div>
+            <div class="s-nav-item">🔐 Security</div>
+            <div class="s-nav-item">💰 Currency</div>
+            <div class="s-nav-item">📧 Email</div>
+        </div>
+
+        <div class="settings-content">
+
+            <!-- Profile -->
+            <div class="settings-section">
+                <div class="section-head">👤 Profile Information</div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Username</div><div class="setting-desc">Login name (cannot be changed)</div></div>
+                    <input id="prof-name" class="setting-input" type="text" placeholder="Loading..." readonly style="opacity:0.7;cursor:not-allowed" />
+                </div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Email Address</div><div class="setting-desc">Login and notification email</div></div>
+                    <input id="prof-email" class="setting-input" type="email" placeholder="Loading..." />
+                </div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Phone</div><div class="setting-desc">Contact number</div></div>
+                    <input id="prof-phone" class="setting-input" type="tel" placeholder="Loading..." />
+                </div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Role</div><div class="setting-desc">Account type</div></div>
+                    <select id="prof-role" class="setting-input"><option value="ADMIN">Admin</option><option value="MANAGER">Manager</option><option value="STAFF">Staff</option></select>
+                </div>
+            </div>
+
+            <!-- Notifications -->
+            <div class="settings-section">
+                <div class="section-head">🔔 Notification Preferences</div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Email Notifications</div><div class="setting-desc">Receive alerts via email</div></div>
+                    <label class="toggle"><input type="checkbox" checked /><span class="slider"></span></label>
+                </div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Overdue Payment Alerts</div><div class="setting-desc">Alert when rent is overdue</div></div>
+                    <label class="toggle"><input type="checkbox" checked /><span class="slider"></span></label>
+                </div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Contract Expiry Reminders</div><div class="setting-desc">Remind before contract ends</div></div>
+                    <label class="toggle"><input type="checkbox" checked /><span class="slider"></span></label>
+                </div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Settlement Notifications</div><div class="setting-desc">Alert when settlement is ready</div></div>
+                    <label class="toggle"><input type="checkbox" checked /><span class="slider"></span></label>
+                </div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Daily Summary Email</div><div class="setting-desc">Receive daily engine report</div></div>
+                    <label class="toggle"><input type="checkbox" /><span class="slider"></span></label>
+                </div>
+            </div>
+
+            <!-- Security -->
+            <div class="settings-section">
+                <div class="section-head">🔐 Security</div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Current Password</div></div>
+                    <input class="setting-input" type="password" placeholder="••••••••" />
+                </div>
+                <div class="setting-row">
+                    <div><div class="setting-label">New Password</div></div>
+                    <input class="setting-input" type="password" placeholder="New password" />
+                </div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Two-Factor Authentication</div><div class="setting-desc">Extra security for login</div></div>
+                    <label class="toggle"><input type="checkbox" /><span class="slider"></span></label>
+                </div>
+            </div>
+
+            <!-- Currency -->
+            <div class="settings-section">
+                <div class="section-head">💰 Currency & Locale</div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Currency</div></div>
+                    <select class="setting-input"><option>LKR — Sri Lankan Rupee</option><option>USD — US Dollar</option></select>
+                </div>
+                <div class="setting-row">
+                    <div><div class="setting-label">Date Format</div></div>
+                    <select class="setting-input"><option>DD MMM, YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/settings.js"></script>
+<script src="../js/js.js"></script>
+<script>
+    function logout() {
+        localStorage.removeItem('isAuthenticated');
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+    }
+</script>
+</body>
+</html>
